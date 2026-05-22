@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ════════════════════════════════════════════════════ -->
+    <!-- CLEAN PRO — Style System                             -->
+    <!-- DayNight theme: auto adapts light/dark from OS      -->
+    <!-- ════════════════════════════════════════════════════ -->
+
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cp_accent</item>
+        <item name="colorPrimaryVariant">@color/cp_accent_dark</item>
+        <item name="colorSecondary">@color/cp_accent</item>
+        <item name="android:colorBackground">@color/cp_bg</item>
+        <item name="colorSurface">@color/cp_surface</item>
+        <item name="colorError">@color/cp_danger</item>
+        <item name="android:textColor">@color/cp_text_primary</item>
+        <item name="android:textColorSecondary">@color/cp_text_secondary</item>
+        <item name="android:windowBackground">@color/cp_bg</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:statusBarColor">@color/cp_bg</item>
+        <item name="android:navigationBarColor">@color/cp_bg</item>
+        <!-- Status bar icon color: handled by BaseActivity -->
+        <item name="colorControlActivated">@color/cp_accent</item>
+        <item name="colorControlHighlight">#14007AFF</item>
+        <!-- Switch -->
+        <item name="colorSwitchThumbNormal">@color/cp_surface_2</item>
+        <!-- Ripple -->
+        <item name="rippleColor">#14007AFF</item>
+    </style>
+
+    <!-- Overlay theme (transparent window for floating) -->
+    <style name="QuantumOverlay" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:colorBackground">@color/transparent</item>
+        <item name="colorSurface">@color/transparent</item>
+    </style>
+
+    <!-- ── Typography ── -->
+    <style name="TextStyleHeading1">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">@color/cp_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+
+
+    <style name="TextStyleSubtitle">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/cp_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+
+
+    <!-- ── Cards ── -->
+    <!-- Main section card -->
+    <style name="CardSectionGroup" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/cp_surface</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/cp_divider</item>
+    </style>
+
+    <!-- Grid tile -->
+    <style name="CardGlassTile" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/cp_surface</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardCornerRadius">14dp</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">@color/cp_divider</item>
+    </style>
+
+    <!-- Pill capsule (dock) -->
+
+
+    <!-- Proper BottomSheet theme to ensure cancelable behavior -->
+    <style name="QuantumBottomSheet" parent="Theme.MaterialComponents.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/CustomBottomSheetStyle</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+    </style>
+
+    <style name="CustomBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@color/transparent</item>
+    </style>
+
+</resources>

@@ -1,0 +1,14 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#1AFFFFFF"/> <!-- 10% White Overlay for Frost -->
+    <corners android:radius="24dp"/>
+    <stroke
+        android:width="1dp"
+        android:color="#33FFFFFF"/>
+    <gradient
+        android:startColor="#0DFFFFFF"
+        android:centerColor="#00000000"
+        android:endColor="#0DFFFFFF"
+        android:angle="45"
+        android:type="linear"/>
+</shape>

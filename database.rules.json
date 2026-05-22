@@ -1,0 +1,40 @@
+{
+  "rules": {
+    // === PRESENCE (Live Node Monitoring) ===
+    "presence": {
+      // Must allow read at the root of 'presence' so Dashboard can list all nodes
+      ".read": "true",
+      "$deviceId": {
+        ".write": "true",
+        ".validate": "newData.hasChildren(['model', 'status', 'timestamp'])"
+      }
+    },
+
+    // === BROADCASTS (System Announcements) ===
+    // Vanguard Admin sends broadcasts from the app, so write must be true
+    "broadcasts": {
+      ".read": "true",
+      ".write": "true"
+    },
+
+    // === BROADCAST HISTORY ===
+    "broadcast_history": {
+      ".read": "true",
+      ".write": "true"
+    },
+
+    // === SYSTEM CONFIG (Feature Flags, Maintenance, OTA) ===
+    // Vanguard Admin toggles these features from the app, so write must be true
+    "system": {
+      ".read": "true",
+      ".write": "true"
+    },
+
+    // === COMMANDS (Targeted Device Commands) ===
+    // Vanguard Admin sends targeted commands, so write must be true
+    "commands": {
+      ".read": "true",
+      ".write": "true"
+    }
+  }
+}

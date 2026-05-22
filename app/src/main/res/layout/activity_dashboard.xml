@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cp_bg">
+
+    <!-- BACKGROUND (no nebula, no glow — just theme bg) -->
+    <View
+        android:id="@+id/nebula_background_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/cp_bg"/>
+
+    <!-- MAIN SCROLL -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp">
+
+            <!-- HEADER -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="24dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/tv_dashboard_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FyyWindows"
+                        android:textColor="@color/cp_text_primary"
+                        android:fontFamily="sans-serif-medium"
+                        android:textSize="22sp"
+                        android:letterSpacing="-0.02" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Floating Engine"
+                        android:textColor="@color/cp_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Theme toggle icon button -->
+                <ImageView
+                    android:id="@+id/btn_theme_toggle"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_opacity"
+                    app:tint="@color/cp_text_secondary"
+                    android:padding="6dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Toggle theme" />
+
+                <!-- Profile button -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/node_profile"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    app:cardCornerRadius="21dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/cp_surface"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/cp_divider"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_person"
+                        app:tint="@color/cp_accent" />
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+            <!-- VIEWFLIPPER -->
+            <ViewFlipper
+                android:id="@+id/dashboard_flipper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- ══════════ TAB 0: ENGINE HUB ══════════ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- DEPLOY ENGINE HERO BUTTON -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/card_deploy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/CardSectionGroup"
+                        android:layout_marginBottom="16dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:padding="20dp">
+
+                            <!-- Icon container -->
+                            <com.google.android.material.card.MaterialCardView
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                app:cardCornerRadius="16dp"
+                                app:cardElevation="0dp"
+                                app:cardBackgroundColor="@color/cp_accent_soft"
+                                app:strokeWidth="0dp">
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_engine_core" />
+                            </com.google.android.material.card.MaterialCardView>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical"
+                                android:layout_marginStart="16dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Deploy Engine"
+                                    android:textColor="@color/cp_text_primary"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textSize="16sp" />
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Tap to launch floating window"
+                                    android:textColor="@color/cp_text_secondary"
+                                    android:textSize="12sp"
+                                    android:layout_marginTop="2dp" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:src="@drawable/ic_restore"
+                                app:tint="@color/cp_text_secondary" />
+
+                        </LinearLayout>
+
+                        <!-- Radar pulse (hidden behind clean design) -->
+                        <com.rapxcode.fyywindows.ui.custom.CyberRadarView
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:alpha="0" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- SYSTEM INSIGHTS -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/card_intel_hub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        style="@style/CardSectionGroup">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="20dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="System Status"
+                                android:textColor="@color/cp_text_secondary"
+                                android:textSize="11sp"
+                                android:fontFamily="sans-serif-medium"
+                                android:letterSpacing="0.08"
+                                android:textAllCaps="true"
+                                android:layout_marginBottom="16dp" />
+
+                            <!-- Row 1 -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="16dp">
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Processor" android:textColor="@color/cp_text_secondary" android:textSize="11sp"/>
+                                    <TextView android:id="@+id/tv_chipset" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="end">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thermal" android:textColor="@color/cp_text_secondary" android:textSize="11sp"/>
+                                    <TextView android:id="@+id/tv_thermal_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_success" android:fontFamily="sans-serif-medium" android:textSize="13sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Divider -->
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginBottom="16dp"/>
+
+                            <!-- Row 2 -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Memory" android:textColor="@color/cp_text_secondary" android:textSize="11sp"/>
+                                    <TextView android:id="@+id/tv_ram_usage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="end">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Storage" android:textColor="@color/cp_text_secondary" android:textSize="11sp"/>
+                                    <TextView android:id="@+id/tv_rom_usage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- SECTION LABEL -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Controls"
+                        android:textColor="@color/cp_text_secondary"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.08"
+                        android:textAllCaps="true"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginStart="4dp" />
+
+                    <!-- CONTROL GRID (2 columns) -->
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="2"
+                        android:alignmentMode="alignMargins">
+
+                        <!-- Customize -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_customize" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_tune" app:tint="@color/cp_accent" android:layout_marginBottom="10dp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Customize" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Layout &amp; style" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_customize" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Boost -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_boost" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_bolt" app:tint="@color/cp_success" android:layout_marginBottom="10dp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System Boost" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RAM optimizer" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_boost" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Sonar -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_sonar" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_search" app:tint="@color/cp_accent" android:layout_marginBottom="10dp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sonar" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="App scanner" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_sonar" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Warp -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_warp" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_warp_portal" app:tint="@color/cp_accent" android:layout_marginBottom="10dp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Warp" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Speed launch" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_warp" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Shield -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_shield" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_close" app:tint="@color/cp_warning" android:layout_marginBottom="10dp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shield" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Privacy guard" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_shield" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Vault -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_vault" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_edit" app:tint="@color/cp_accent" android:layout_marginBottom="10dp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vault" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Secure notes" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_vault" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Pulse -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_pulse" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_pulse_wave" app:tint="@color/cp_accent" android:layout_marginBottom="10dp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pulse" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Heartbeat monitor" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Override -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_override" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_refresh" app:tint="@color/cp_danger" android:layout_marginBottom="10dp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Override" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Force restart" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Shake (with toggle) -->
+                        <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="6dp">
+                                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Shake" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_shake" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                                    </LinearLayout>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shake to show" android:textColor="@color/cp_text_secondary" android:textSize="11sp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_shake" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <!-- Sight -->
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/card_sight" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="100dp" android:layout_columnWeight="1" android:layout_margin="5dp" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+                                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp">
+                                    <ImageView android:id="@+id/icon_sight" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_sight_eye" app:tint="@color/cp_text_secondary" android:layout_marginBottom="10dp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sight" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Screen overlay" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="2dp"/>
+                                </LinearLayout>
+                                <View android:id="@+id/lock_sight" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#33000000" android:visibility="gone" android:clickable="true"/>
+                            </FrameLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </GridLayout>
+
+                    <!-- (Main Tab is now clean of workspace nodes to keep focus on engine controls) -->
+                </LinearLayout>
+
+
+
+                <!-- ══════════ TAB 1: SYSTEM INTELLIGENCE (Monitor) ══════════ -->
+                <LinearLayout
+                    android:id="@+id/view_intel_hub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Workspace"
+                        android:textColor="@color/cp_text_secondary"
+                        android:textSize="11sp"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.08"
+                        android:textAllCaps="true"
+                        android:layout_marginBottom="10dp"
+                        android:layout_marginStart="4dp" />
+
+                    <!-- Quick Nodes (Kept on Tab 1 as requested) -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="16dp">
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/node_google" android:layout_width="0dp" android:layout_height="72dp" android:layout_margin="5dp" android:layout_weight="1" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+                                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_google" android:scaleType="fitCenter"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Google" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="6dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/node_chatgpt" android:layout_width="0dp" android:layout_height="72dp" android:layout_margin="5dp" android:layout_weight="1" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+                                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_brand_chatgpt" android:scaleType="fitCenter"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ChatGPT" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="6dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                        <com.google.android.material.card.MaterialCardView android:id="@+id/node_gemini" android:layout_width="0dp" android:layout_height="72dp" android:layout_margin="5dp" android:layout_weight="1" style="@style/CardGlassTile" android:clickable="true" android:focusable="true">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+                                <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_brand_gemini" android:scaleType="fitCenter"/>
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Gemini" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:layout_marginTop="6dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="System Architecture"
+                        android:textColor="@color/cp_text_secondary" android:textSize="11sp"
+                        android:fontFamily="sans-serif-medium" android:letterSpacing="0.08"
+                        android:textAllCaps="true" android:layout_marginBottom="10dp"
+                        android:layout_marginStart="4dp"/>
+
+                    <!-- Full Specs Card -->
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" style="@style/CardSectionGroup">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                            
+                            <!-- Model & Carrier -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Manufacturer" android:textColor="@color/cp_text_secondary" android:textSize="10sp"/>
+                                    <TextView android:id="@+id/tv_intel_model" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                </LinearLayout>
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="end">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Carrier" android:textColor="@color/cp_text_secondary" android:textSize="10sp"/>
+                                    <TextView android:id="@+id/tv_intel_carrier" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_accent" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginBottom="12dp"/>
+
+                            <!-- Hardware Core -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Neural Memory" android:textColor="@color/cp_text_secondary" android:textSize="10sp"/>
+                                    <TextView android:id="@+id/tv_intel_memory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                </LinearLayout>
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="end">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Main Chipset" android:textColor="@color/cp_text_secondary" android:textSize="10sp"/>
+                                    <TextView android:id="@+id/tv_intel_cpu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginBottom="12dp"/>
+
+                            <!-- OS & Serial -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="12dp">
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System OS" android:textColor="@color/cp_text_secondary" android:textSize="10sp"/>
+                                    <TextView android:id="@+id/tv_intel_os" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                                </LinearLayout>
+                                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="end">
+                                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Vanguard Serial" android:textColor="@color/cp_text_secondary" android:textSize="10sp"/>
+                                    <TextView android:id="@+id/tv_intel_serial" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="monospace" android:textSize="11sp"/>
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginBottom="12dp"/>
+
+                            <!-- Processor & Health -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="12dp">
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Neural GPU &amp; CPU" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:textAllCaps="true" android:layout_marginBottom="4dp"/>
+                                <TextView android:id="@+id/tv_intel_cpu_full" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                            </LinearLayout>
+
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thermal &amp; Longevity Health" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:textAllCaps="true" android:layout_marginBottom="4dp"/>
+                                <TextView android:id="@+id/tv_intel_thermal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="—" android:textColor="@color/cp_success" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                            </LinearLayout>
+
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Network Detail (Bandwidth) -->
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" style="@style/CardSectionGroup">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="20dp" android:gravity="center_vertical">
+                             <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Neural Bandwidth" android:textColor="@color/cp_text_secondary" android:textSize="13sp"/>
+                             <TextView android:id="@+id/tv_net_speed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 KB/S" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="13sp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Warp Portal Card (RESTORED) -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Warp Portal Settings" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.08" android:textAllCaps="true" android:layout_marginStart="4dp" android:layout_marginBottom="8dp"/>
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/CardSectionGroup">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Default Engine URL" android:textColor="@color/cp_text_secondary" android:textSize="11sp" android:fontFamily="sans-serif-medium" android:layout_marginBottom="12dp"/>
+                            <EditText android:id="@+id/et_default_url" android:layout_width="match_parent" android:layout_height="48dp" android:hint="https://example.com" android:textColor="@color/cp_text_primary" android:textColorHint="@color/cp_text_secondary" android:textSize="14sp" android:background="@drawable/input_clean_bg" android:paddingHorizontal="14dp" android:layout_marginBottom="12dp"/>
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_save_url" android:layout_width="match_parent" android:layout_height="48dp" android:text="Save Configuration" android:backgroundTint="@color/cp_accent" android:textColor="@color/white" app:cornerRadius="12dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+                <!-- ══════════ TAB 2: VANGUARD COMMAND CENTER (Admin) ══════════ -->
+                <LinearLayout
+                    android:id="@+id/view_vanguard_hub"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="INFRASTRUCTURE INSIGHTS"
+                        android:textColor="@color/cp_text_secondary" android:textSize="10sp"
+                        android:fontFamily="sans-serif-medium" android:letterSpacing="0.1"
+                        android:textAllCaps="true" android:layout_marginBottom="8dp"
+                        android:layout_marginStart="4dp"/>
+
+                    <!-- Realtime Aggregate Stats -->
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" style="@style/CardSectionGroup">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                            <TextView android:id="@+id/tv_network_aggregate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Calculating cluster load..." android:textColor="@color/cp_text_secondary" android:textSize="11sp"/>
+                            <TextView android:id="@+id/tv_vanguard_users" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Online Nodes: 0" android:textColor="@color/cp_text_primary" android:fontFamily="sans-serif-medium" android:textSize="22sp" android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Module: Global Overrides (Maintenance & Stealth) -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SYSTEM OVERRIDES" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.1" android:textAllCaps="true" android:layout_marginStart="4dp" android:layout_marginBottom="8dp"/>
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" style="@style/CardSectionGroup">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+                            <!-- Maintenance Lock -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_close" app:tint="@color/cp_danger" android:layout_marginEnd="12dp"/>
+                                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Global Maintenance Lock" android:textColor="@color/cp_text_primary" android:textSize="14sp"/>
+                                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_global_lock" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginHorizontal="12dp"/>
+                            <!-- Ghost Mode -->
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="52dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_sight_eye" app:tint="@color/ios_blue" android:layout_marginEnd="12dp" android:alpha="0.5"/>
+                                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Admin Stealth (Ghost)" android:textColor="@color/cp_text_primary" android:textSize="14sp"/>
+                                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_ghost_mode" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Module: Live Node Monitoring (Real-time list) -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LIVE INFRASTRUCTURE" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.1" android:textAllCaps="true" android:layout_marginStart="4dp" android:layout_marginBottom="8dp"/>
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="220dp" android:layout_marginBottom="16dp" style="@style/CardSectionGroup">
+                        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_vanguard_nodes" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="4dp"/>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Module: Broadcast & OTA Hub -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MESSAGING &amp; OTA HUB" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.1" android:textAllCaps="true" android:layout_marginStart="4dp" android:layout_marginBottom="8dp"/>
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" style="@style/CardSectionGroup">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+                            <!-- Broadcast Message -->
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GLOBAL BROADCAST" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:layout_marginBottom="8dp"/>
+                            <EditText android:id="@+id/et_admin_msg" android:layout_width="match_parent" android:layout_height="44dp" android:hint="Type console message..." android:textColor="@color/cp_text_primary" android:textColorHint="@color/cp_text_secondary" android:textSize="13sp" android:background="@drawable/input_clean_bg" android:paddingHorizontal="14dp" android:layout_marginBottom="8dp"/>
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_broadcast" android:layout_width="match_parent" android:layout_height="44dp" android:text="Transmit" android:backgroundTint="@color/cp_accent" android:textColor="@color/white" app:cornerRadius="10dp" android:layout_marginBottom="16dp"/>
+                            
+                            <!-- OTA Update URL -->
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SYSTEM OTA UPDATE (URL)" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:layout_marginBottom="8dp"/>
+                            <EditText android:id="@+id/et_update_url" android:layout_width="match_parent" android:layout_height="44dp" android:hint="https://fyy.com/v9.apk" android:textColor="@color/cp_text_primary" android:textColorHint="@color/cp_text_secondary" android:textSize="13sp" android:background="@drawable/input_clean_bg" android:paddingHorizontal="14dp" android:layout_marginBottom="8dp"/>
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_send_update" android:layout_width="match_parent" android:layout_height="44dp" android:text="Push Update" android:backgroundTint="@color/ios_gold" android:textColor="@color/white" app:cornerRadius="10dp"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Module: Feature Orchestration -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NEURAL FEATURE GATES" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.1" android:textAllCaps="true" android:layout_marginStart="4dp" android:layout_marginBottom="8dp"/>
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" style="@style/CardSectionGroup">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="8dp">
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Orchestrate Sonar" android:textColor="@color/cp_text_primary" android:textSize="14sp"/>
+                                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_feat_sonar" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginHorizontal="12dp"/>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Orchestrate Warp" android:textColor="@color/cp_text_primary" android:textSize="14sp"/>
+                                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_feat_warp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginHorizontal="12dp"/>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Orchestrate Shield" android:textColor="@color/cp_text_primary" android:textSize="14sp"/>
+                                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_feat_shield" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                             <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/cp_divider" android:layout_marginHorizontal="12dp"/>
+                            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Orchestrate Vault" android:textColor="@color/cp_text_primary" android:textSize="14sp"/>
+                                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switch_feat_vault" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Module: System Log Console -->
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CENTRAL LOG TERMINAL" android:textColor="@color/cp_text_secondary" android:textSize="10sp" android:fontFamily="sans-serif-medium" android:letterSpacing="0.1" android:textAllCaps="true" android:layout_marginStart="4dp" android:layout_marginBottom="8dp"/>
+                    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="180dp" style="@style/CardSectionGroup" android:layout_marginBottom="32dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp">
+                            <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+                                <TextView android:id="@+id/tv_admin_terminal" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="BOOTING_VANGUARD_SESSION..." android:textColor="@color/cp_text_secondary" android:fontFamily="monospace" android:textSize="10sp" android:lineSpacingExtra="4dp"/>
+                            </ScrollView>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                </LinearLayout>
+
+            </ViewFlipper>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- BOTTOM DOCK — clean pill, theme-aware -->
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:padding="8dp"
+        android:background="@drawable/glass_dock_bg"
+        android:elevation="8dp">
+
+        <View android:id="@+id/dock_selector" android:layout_width="52dp" android:layout_height="48dp" android:background="@drawable/glass_indicator_bg"/>
+
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center">
+            <RelativeLayout android:id="@+id/dock_tab_engine" android:layout_width="52dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/icon_engine" android:layout_width="22dp" android:layout_height="22dp" android:layout_centerInParent="true" android:src="@drawable/ic_engine_core"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/dock_tab_browser" android:layout_width="52dp" android:layout_height="match_parent">
+                <ImageView android:id="@+id/icon_browser" android:layout_width="22dp" android:layout_height="22dp" android:layout_centerInParent="true" android:src="@drawable/ic_desktop" app:tint="@color/cp_text_secondary"/>
+            </RelativeLayout>
+            <RelativeLayout android:id="@+id/dock_tab_vanguard" android:layout_width="52dp" android:layout_height="match_parent" android:visibility="gone">
+                <ImageView android:id="@+id/icon_vanguard" android:layout_width="22dp" android:layout_height="22dp" android:layout_centerInParent="true" android:src="@drawable/ic_settings" app:tint="@color/cp_text_secondary"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </RelativeLayout>
+
+    <!-- VIGNETTE (transparent now) -->
+    <View android:id="@+id/terminal_vignette" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_terminal_vignette" android:clickable="false"/>
+
+    <!-- MAINTENANCE OVERLAY -->
+    <FrameLayout
+        android:id="@+id/maintenance_lock_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6F2F2F7"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:orientation="vertical" android:gravity="center">
+            <ImageView android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/ic_close" app:tint="@color/cp_danger"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System Locked" android:textColor="@color/cp_danger" android:fontFamily="sans-serif-medium" android:textSize="20sp" android:layout_marginTop="16dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Maintenance in progress. Please wait." android:textColor="@color/cp_text_secondary" android:textSize="13sp" android:gravity="center" android:layout_marginTop="8dp"/>
+            <com.rapxcode.fyywindows.ui.custom.CyberRadarView android:layout_width="80dp" android:layout_height="80dp" android:layout_marginTop="24dp" android:alpha="0.15"/>
+        </LinearLayout>
+
+    </FrameLayout>
+
+</FrameLayout>

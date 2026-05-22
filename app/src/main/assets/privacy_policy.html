@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Kebijakan Privasi — FyyWindows</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, 'Segoe UI', sans-serif;
+            background: #0f0f11;
+            color: #e0e0e0;
+            padding: 24px 20px 48px;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+        h1 { color: #4f8cff; font-size: 22px; margin-bottom: 6px; }
+        .meta { color: #666; font-size: 12px; margin-bottom: 28px; }
+        h2 { color: #ffffff; font-size: 15px; font-weight: 600; margin: 24px 0 8px;
+             padding-bottom: 6px; border-bottom: 1px solid #222; }
+        p { color: #aaa; margin-bottom: 10px; }
+        ul { color: #aaa; padding-left: 20px; margin-bottom: 10px; }
+        li { margin-bottom: 4px; }
+        .highlight { color: #4f8cff; font-weight: 500; }
+        .footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #222;
+                  color: #555; font-size: 12px; text-align: center; }
+        a { color: #4f8cff; }
+    </style>
+</head>
+<body>
+
+    <h1>Kebijakan Privasi</h1>
+    <p class="meta">FyyWindows oleh RapXCode &nbsp;·&nbsp; Terakhir diperbarui: April 2026</p>
+
+    <h2>1. Informasi yang Kami Kumpulkan</h2>
+    <p>FyyWindows mengumpulkan informasi teknis terbatas untuk mendukung fitur aplikasi, antara lain:</p>
+    <ul>
+        <li><span class="highlight">Identitas Perangkat</span> — Android ID (anonim) untuk keperluan sesi dan pemantauan node.</li>
+        <li><span class="highlight">Informasi Hardware</span> — Model perangkat, versi OS, RAM, suhu baterai ditampilkan di layar monitor aplikasi.</li>
+        <li><span class="highlight">Status Jaringan</span> — Kecepatan upload/download untuk indikator bandwidth.</li>
+        <li><span class="highlight">Data Penggunaan</span> — Log crash anonim melalui Firebase Crashlytics untuk meningkatkan stabilitas.</li>
+    </ul>
+
+    <h2>2. Cara Kami Menggunakan Data</h2>
+    <p>Data yang dikumpulkan digunakan <em>hanya</em> untuk:</p>
+    <ul>
+        <li>Menampilkan informasi sistem kepada pengguna di dalam aplikasi.</li>
+        <li>Pemantauan live node (hanya untuk mode Admin — terbatas dan terenkripsi).</li>
+        <li>Analisis crash dan diagnosa error via Firebase Crashlytics.</li>
+        <li>Pengiriman notifikasi pembaruan versi dari server.</li>
+    </ul>
+    <p>Kami <strong>tidak menjual, tidak menyewakan, dan tidak membagikan</strong> data pribadi pengguna kepada pihak ketiga manapun.</p>
+
+    <h2>3. Firebase & Layanan Pihak Ketiga</h2>
+    <p>Aplikasi ini menggunakan layanan Google Firebase, termasuk:</p>
+    <ul>
+        <li><strong>Firebase Realtime Database</strong> — untuk sinkronisasi data real-time antar perangkat.</li>
+        <li><strong>Firebase Crashlytics</strong> — untuk pelaporan crash anonim.</li>
+        <li><strong>Firebase Analytics</strong> — untuk statistik penggunaan anonim.</li>
+    </ul>
+    <p>Kebijakan privasi Google Firebase dapat dilihat di: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
+
+    <h2>4. Keamanan Data</h2>
+    <p>Kami mengimplementasikan standar keamanan berikut:</p>
+    <ul>
+        <li>PIN admin diproses menggunakan hash SHA-256 — plaintext tidak pernah disimpan.</li>
+        <li>Komunikasi dengan Firebase menggunakan enkripsi TLS/HTTPS.</li>
+        <li>Firebase Security Rules membatasi akses data hanya kepada perangkat yang berwenang.</li>
+    </ul>
+
+    <h2>5. Data Anak-anak</h2>
+    <p>Aplikasi ini tidak ditujukan untuk pengguna di bawah 13 tahun. Kami tidak secara sengaja mengumpulkan data dari anak-anak.</p>
+
+    <h2>6. Hak Pengguna</h2>
+    <p>Kamu berhak untuk:</p>
+    <ul>
+        <li>Meminta penghapusan data presence perangkatmu dari database.</li>
+        <li>Menonaktifkan pengumpulan data Crashlytics melalui pengaturan aplikasi.</li>
+        <li>Menghubungi kami untuk pertanyaan terkait data pribadimu.</li>
+    </ul>
+
+    <h2>7. Perubahan Kebijakan</h2>
+    <p>Kami dapat memperbarui kebijakan ini sewaktu-waktu. Perubahan signifikan akan diberitahukan melalui notifikasi dalam aplikasi atau pembaruan versi.</p>
+
+    <h2>8. Hubungi Kami</h2>
+    <p>Jika ada pertanyaan terkait kebijakan privasi ini, silakan hubungi:</p>
+    <p><span class="highlight">RapXCode — Developer FyyWindows</span></p>
+
+    <div class="footer">
+        &copy; 2026 RapXCode · FyyWindows v1.0.0 · All Rights Reserved
+    </div>
+
+</body>
+</html>

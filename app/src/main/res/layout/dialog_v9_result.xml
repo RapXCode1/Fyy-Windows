@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/card_clean_bg">
+
+    <!-- Header Section -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp">
+        
+        <ImageView
+            android:id="@+id/img_result_icon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_engine_core"
+            android:background="@drawable/glass_indicator_bg"
+            android:padding="12dp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/img_result_icon"
+            android:layout_marginStart="16dp"
+            android:layout_centerVertical="true">
+            
+            <TextView
+                android:id="@+id/tv_result_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="System Analysis"
+                android:textColor="@color/cp_text_primary"
+                android:textSize="17sp"
+                android:fontFamily="sans-serif-medium" />
+            
+            <TextView
+                android:id="@+id/tv_result_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Running diagnostics..."
+                android:textColor="@color/cp_success"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/cp_divider"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Content Area: Loading phase vs Result phase -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="150dp">
+
+        <!-- Loading Phase -->
+        <LinearLayout
+            android:id="@+id/layout_scanning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="visible">
+            
+            <android.widget.ProgressBar
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/cp_accent"
+                android:layout_marginBottom="16dp" />
+            
+            <TextView
+                android:id="@+id/tv_scanning_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Analyzing system data..."
+                android:textColor="@color/cp_text_secondary"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif" />
+        </LinearLayout>
+
+        <!-- Result Phase -->
+        <LinearLayout
+            android:id="@+id/layout_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            
+            <TextView
+                android:id="@+id/tv_result_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Status: Completed"
+                android:textColor="@color/cp_text_primary"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif"
+                android:lineSpacingExtra="6dp" />
+
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Footer Action -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_dismiss_result"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="20dp"
+        android:text="Done"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/cp_accent"
+        app:cornerRadius="12dp"
+        android:fontFamily="sans-serif-medium" />
+
+</LinearLayout>

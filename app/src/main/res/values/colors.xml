@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ════════════════════════════════════════════ -->
+    <!-- CLEAN PRO — Light Mode (Default)             -->
+    <!-- Simple, clean, white. Like Apple/Linear.     -->
+    <!-- ════════════════════════════════════════════ -->
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- ── Surfaces ── -->
+    <color name="cp_bg">#F2F2F7</color>           <!-- iOS light gray base -->
+    <color name="cp_surface">#FFFFFF</color>       <!-- Cards, sheets -->
+    <color name="cp_surface_2">#F7F7F7</color>     <!-- Input fields, secondary surface -->
+    <color name="cp_divider">#E5E5EA</color>       <!-- Dividers, borders -->
+
+    <!-- ── Accent: Clean Blue ── -->
+    <color name="cp_accent">#007AFF</color>        <!-- Primary blue -->
+    <color name="cp_accent_soft">#EBF2FF</color>   <!-- Soft blue bg for tags/badges -->
+    <color name="cp_accent_dark">#0056B3</color>   <!-- Pressed state -->
+
+    <!-- ── Text ── -->
+    <color name="cp_text_primary">#1C1C1E</color>  <!-- Main text -->
+    <color name="cp_text_secondary">#8E8E93</color><!-- Labels, hints -->
+    <color name="cp_text_on_accent">#FFFFFF</color><!-- Text on blue buttons -->
+
+    <!-- ── Status ── -->
+    <color name="cp_success">#34C759</color>
+    <color name="cp_danger">#FF3B30</color>
+    <color name="cp_warning">#FF9500</color>
+
+    <!-- ── Legacy aliases (keep all existing references working) ── -->
+    <color name="ios_blue">@color/cp_accent</color>
+    <color name="ios_bg_light">@color/cp_bg</color>
+    <color name="ios_bg_dark">@color/cp_bg</color>
+    <color name="ios_surface">@color/cp_surface</color>
+    <color name="ios_surface_dark">@color/cp_surface</color>
+    <color name="ios_sapphire">@color/cp_text_primary</color>
+    <color name="ios_emerald">@color/cp_success</color>
+    <color name="ios_crimson">@color/cp_danger</color>
+    <color name="ios_gold">@color/cp_warning</color>
+    <color name="ios_blue_deep">@color/cp_accent_dark</color>
+    <color name="ios_emerald_soft">#E8FFF0</color>
+    <color name="ios_crimson_soft">#FFF0EE</color>
+    <color name="ios_border">@color/cp_divider</color>
+    <color name="glass_rim_light">@color/cp_divider</color>
+    <color name="glass_white_high">@color/cp_surface</color>
+    <color name="glass_white_mid">@color/cp_surface_2</color>
+    <color name="glass_white_low">@color/cp_surface_2</color>
+    <color name="glass_border">@color/cp_divider</color>
+    <color name="glass_shadow">#1A000000</color>
+    <color name="arctic_white_surface">@color/cp_bg</color>
+    <color name="stealth_base">@color/cp_bg</color>
+    <color name="midnight_surface">@color/cp_surface</color>
+    <color name="neon_cyan">@color/cp_accent</color>
+    <color name="emerald_spark">@color/cp_success</color>
+    <color name="plasma_purple">#5856D6</color>
+    <color name="text_main">@color/cp_text_primary</color>
+    <color name="text_sub">@color/cp_text_secondary</color>
+    <color name="dark_text">@color/cp_text_primary</color>
+    <color name="nebula_cyan">@color/cp_accent</color>
+    <color name="window_bg">@color/cp_bg</color>
+
+    <!-- Dark theme tokens (for programmatic use) -->
+    <color name="obsidian_base">@color/cp_bg</color>
+    <color name="obsidian_surface">@color/cp_surface</color>
+    <color name="obsidian_card">@color/cp_surface</color>
+    <color name="obsidian_elevated">@color/cp_surface_2</color>
+    <color name="obsidian_divider">@color/cp_divider</color>
+    <color name="quantum_blue">@color/cp_accent</color>
+    <color name="quantum_blue_deep">@color/cp_accent_dark</color>
+    <color name="quantum_blue_mid">@color/cp_accent_soft</color>
+    <color name="cyber_violet">#5856D6</color>
+    <color name="neon_emerald">@color/cp_success</color>
+    <color name="neon_crimson">@color/cp_danger</color>
+    <color name="neon_amber">@color/cp_warning</color>
+    <color name="neon_rim_blue">@color/cp_divider</color>
+    <color name="neon_rim_glow">@color/cp_divider</color>
+    <color name="neon_rim_white">@color/cp_divider</color>
+    <color name="text_primary">@color/cp_text_primary</color>
+    <color name="text_secondary">@color/cp_text_secondary</color>
+    <color name="text_accent">@color/cp_accent</color>
+    <color name="text_danger">@color/cp_danger</color>
+    <color name="text_success">@color/cp_success</color>
+    <color name="glass_dark_high">@color/cp_surface</color>
+    <color name="glass_dark_mid">@color/cp_surface_2</color>
+    <color name="glass_dark_low">@color/cp_bg</color>
+    <color name="glass_dark_faint">#0A000000</color>
+    
+    <!-- ── Floating Glass ── -->
+    <color name="cp_glass_bg">#CCFFFFFF</color>
+    <color name="cp_glass_stroke">#4DFFFFFF</color>
+</resources>

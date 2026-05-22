@@ -1,0 +1,46 @@
+# Gradle related
+.gradle
+build/
+.gradle/
+
+# Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+
+# Local properties
+local.properties
+
+# Build artifacts
+bin/
+gen/
+out/
+
+# Signing
+*.jks
+*.keystore
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+
+# Class files
+*.class
+*.jar
+*.war
+*.ear
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ════════════════════════════════════════ -->
+    <!-- CLEAN PRO — Dark Mode Colors             -->
+    <!-- Proper dark slate, NOT pure black gamers -->
+    <!-- ════════════════════════════════════════ -->
+
+    <!-- ── Surfaces ── -->
+    <color name="cp_bg">#111318</color>           <!-- Dark slate base -->
+    <color name="cp_surface">#1C1F2A</color>      <!-- Cards, elevated panels -->
+    <color name="cp_surface_2">#252A36</color>    <!-- Input fields, secondary -->
+    <color name="cp_divider">#2E3347</color>      <!-- Dividers, borders -->
+
+    <!-- ── Accent stays same ── -->
+    <color name="cp_accent">#0A84FF</color>       <!-- Blue stays, slightly brighter in dark -->
+    <color name="cp_accent_soft">#1A2A4A</color>  <!-- Soft blue bg in dark -->
+    <color name="cp_accent_dark">#0066CC</color>
+
+    <!-- ── Text ── -->
+    <color name="cp_text_primary">#F2F2F7</color>  <!-- Near-white primary -->
+    <color name="cp_text_secondary">#8E8E9A</color><!-- Muted secondary -->
+    <color name="cp_text_on_accent">#FFFFFF</color>
+
+    <!-- ── Status ── -->
+    <color name="cp_success">#30D158</color>
+    <color name="cp_danger">#FF453A</color>
+    <color name="cp_warning">#FF9F0A</color>
+
+    <!-- ── Floating Glass ── -->
+    <color name="cp_glass_bg">#CC1C1F2A</color>
+    <color name="cp_glass_stroke">#4DFFFFFF</color>
+</resources>

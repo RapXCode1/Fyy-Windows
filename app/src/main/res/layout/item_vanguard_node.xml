@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="8dp"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="@color/cp_surface_2"
+    app:cardElevation="0dp"
+    app:cardCornerRadius="12dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/cp_divider">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@color/cp_surface"
+            app:strokeWidth="1dp"
+            app:strokeColor="@color/cp_divider">
+            <ImageView
+                android:id="@+id/iv_node_type"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_desktop"
+                app:tint="@color/cp_accent"/>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp">
+
+            <TextView
+                android:id="@+id/tv_node_id"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Node ID: 88AF"
+                android:textColor="@color/cp_text_primary"
+                android:fontFamily="sans-serif-medium"
+                android:textSize="14sp" /> 
+
+            <TextView
+                android:id="@+id/tv_node_model"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Galaxy S23 Ultra"
+                android:textColor="@color/cp_text_secondary"
+                android:textSize="11sp" /> 
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end">
+
+            <TextView
+                android:id="@+id/tv_node_tier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ACTIVE"
+                android:textColor="@color/cp_success"
+                android:textSize="10sp"
+                android:fontFamily="sans-serif-medium"
+                android:background="@drawable/glass_indicator_bg"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"/>
+
+            <TextView
+                android:id="@+id/tv_node_ram"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3GB"
+                android:textColor="@color/cp_text_primary"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical">
+                
+                <TextView
+                    android:id="@+id/tv_node_temp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="36°C"
+                    android:textColor="@color/cp_success"
+                    android:textSize="10sp" />
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="8dp"
+                    android:background="@color/cp_divider"
+                    android:layout_marginHorizontal="6dp" />
+                <TextView
+                    android:id="@+id/tv_node_battery"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="94%"
+                    android:textColor="@color/cp_text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

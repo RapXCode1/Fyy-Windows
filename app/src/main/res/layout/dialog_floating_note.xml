@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/card_clean_bg">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Notepad"
+            android:textColor="@color/cp_text_primary"
+            android:textSize="18sp"
+            android:fontFamily="sans-serif-medium"
+            android:layout_centerVertical="true" />
+            
+        <ImageView
+            android:id="@+id/btn_close_note_top"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/cp_text_secondary"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:padding="4dp" />
+    </RelativeLayout>
+
+    <EditText
+        android:id="@+id/et_note"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="@drawable/input_clean_bg"
+        android:textColor="@color/cp_text_primary"
+        android:textColorHint="@color/cp_text_secondary"
+        android:hint="Type something..."
+        android:gravity="top|start"
+        android:padding="16dp"
+        android:textSize="15sp"
+        android:fontFamily="sans-serif" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel_note"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Clear"
+            android:textColor="@color/cp_text_secondary"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_marginEnd="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_note"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="Save Note"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/cp_accent"
+            app:cornerRadius="10dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,57 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    
+    <!-- Outer Metallic Circular Frame -->
+    <path
+        android:pathData="M50,10 A40,40 0 1,1 49.99,10 Z"
+        android:strokeWidth="1.5"
+        android:strokeAlpha="0.8">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="20" android:startY="20" android:endX="80" android:endY="80">
+                <item android:color="#A0A0A0" android:offset="0" />
+                <item android:color="#FFFFFF" android:offset="0.5" />
+                <item android:color="#404040" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Glowing Blue Inner Ring -->
+    <path
+        android:pathData="M50,22 A28,28 0 1,1 49.9,22 Z"
+        android:strokeWidth="3">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="100" android:endY="100">
+                <item android:color="#00F2FF" android:offset="0" />
+                <item android:color="#0066FF" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Central Energy Core (Pulsing Ball) -->
+    <path
+        android:pathData="M50,40 A10,10 0 1,1 49.9,40 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient 
+                android:centerX="50" 
+                android:centerY="50" 
+                android:gradientRadius="15" 
+                android:type="radial">
+                <item android:color="#FFFFFF" android:offset="0" />
+                <item android:color="#00F2FF" android:offset="0.4" />
+                <item android:color="#003366" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Modern Cross Orbital Details -->
+    <path
+        android:pathData="M50,35 L50,65 M35,50 L65,50"
+        android:strokeWidth="0.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.3" />
+
+</vector>
